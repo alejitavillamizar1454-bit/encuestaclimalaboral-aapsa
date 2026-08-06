@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encuesta Clima Laboral y Cultura Corporativa - AAPSA</title>
+  <style>
+    :root{
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --text: #0b2545;
+      --muted: #5b6b86;
+      --primary: #0b5cab;   /* azul institucional */
+      --primary-2: #0a3f7d;
+      --line: rgba(11, 92, 171, .18);
+      --shadow: 0 10px 30px rgba(11, 92, 171, .14);
+      --radius: 18px;
+      --focus: rgba(11, 92, 171, .22);
+      --danger: #c62828;
+      --ok: #1b5e20;
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 400px at 20% -10%, rgba(11,92,171,.18), transparent 60%),
+        radial-gradient(700px 360px at 100% 0%, rgba(11,92,171,.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+    }
+    header{
+      padding: 22px 18px 10px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+    .logo{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #39a3ff);
+      box-shadow: 0 10px 25px rgba(11, 92, 171, .25);
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .logo:before{
+      content:"";
+      position:absolute;
+      inset: 10px 12px 12px 10px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-left: 0;
+      border-right: 0;
+      border-radius: 50%;
+      opacity: .9;
+      transform: rotate(-12deg);
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      left: 14px; top: 14px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+      filter: blur(.2px);
+    }
+    h1{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: .2px;
+      font-weight: 800;
+    }
+    .subtitle{
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    main{
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 12px 18px 40px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 920px){
+      .grid{
+        grid-template-columns: 1.2fr .8fr;
+        align-items:start;
+      }
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{
+      padding: 16px;
+    }
+
+    .steps{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(11,92,171,.05), transparent);
+    }
+    .step-pill{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      padding: 10px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,92,171,.18);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      text-align:center;
+      user-select:none;
+    }
+    .step-pill.active{
+      color: #ffffff;
+      border-color: rgba(11,92,171,.65);
+      background: linear-gradient(135deg, var(--primary), #2f93ff);
+      box-shadow: 0 12px 26px rgba(11,92,171,.25);
+    }
+
+    .notice{
+      display:flex;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(11,92,171,.06);
+      border: 1px solid rgba(11,92,171,.18);
+      border-radius: 14px;
+      align-items:flex-start;
+      margin-bottom: 12px;
+    }
+    .notice .icon{
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: rgba(11,92,171,.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+    .notice b{ font-weight: 900; }
+    .notice p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+
+    .section-title{
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing:.2px;
+      font-weight: 900;
+      color: var(--primary-2);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .section-title .badge{
+      background: rgba(11,92,171,.1);
+      border: 1px solid rgba(11,92,171,.18);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .question{
+      padding: 12px 12px 14px;
+      border: 1px solid rgba(11,92,171,.12);
+      border-radius: 16px;
+      margin-top: 10px;
+      background: linear-gradient(180deg, rgba(11,92,171,.03), transparent);
+    }
+    .q-head{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 10px;
+    }
+    .q-num{
+      width: 28px; height: 28px;
+      border-radius: 10px;
+      background: rgba(11,92,171,.1);
+      border: 1px solid rgba(11,92,171,.16);
+      color: var(--primary);
+      font-weight: 950;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex: 0 0 auto;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+    .q-text{
+      margin:0;
+      font-weight: 850;
+      font-size: 13.5px;
+      line-height: 1.25;
+      flex: 1 1 auto;
+      color: #0f2f58;
+    }
+
+    fieldset{
+      border:0;
+      margin:0;
+      padding:0;
+    }
+
+    .choices{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 720px){
+      .choices{
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .choice{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(11,92,171,.14);
+      background: rgba(11,92,171,.02);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .05s ease, border-color .15s ease, background .15s ease;
+    }
+    .choice:hover{
+      border-color: rgba(11,92,171,.32);
+      background: rgba(11,92,171,.05);
+    }
+    .choice input{
+      width: 16px; height: 16px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+    .choice span{
+      font-weight: 800;
+      color: #163a66;
+      font-size: 13px;
+    }
+
+    .openbox{
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(11,92,171,.14);
+      background: rgba(11,92,171,.02);
+    }
+    .openbox label{
+      display:block;
+      font-weight: 900;
+      color: #163a66;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    textarea{
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid rgba(11,92,171,.2);
+      background: #fff;
+      padding: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea:focus{
+      border-color: rgba(11,92,171,.55);
+      box-shadow: 0 0 0 6px var(--focus);
+    }
+
+    .error{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(198,40,40,.35);
+      background: rgba(198,40,40,.06);
+      color: var(--danger);
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items:center;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, transparent, rgba(11,92,171,.03));
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+    }
+    @media (min-width: 920px){
+      .actions{
+        position: static;
+      }
+    }
+    button{
+      border:0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 950;
+      cursor:pointer;
+      transition: transform .06s ease, filter .15s ease, opacity .2s ease;
+      font-size: 13px;
+    }
+    button:active{ transform: translateY(1px); }
+    .btn-secondary{
+      background: rgba(11,92,171,.08);
+      color: var(--primary-2);
+      border: 1px solid rgba(11,92,171,.20);
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--primary), #2f93ff);
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(11,92,171,.25);
+    }
+    .btn-primary:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      box-shadow: none;
+    }
+
+    /* Sidebar */
+    .sidebar .inner{
+      padding: 14px 16px 16px;
+    }
+    .stat{
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(11,92,171,.18);
+    }
+    .stat:last-child{ border-bottom: 0; }
+    .stat .k{
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 12.5px;
+    }
+    .stat .v{
+      font-weight: 950;
+      color: #0f2f58;
+      font-size: 13.5px;
+      text-align:right;
+    }
+    .progress{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(11,92,171,.10);
+      border: 1px solid rgba(11,92,171,.16);
+      overflow:hidden;
+      margin-top: 10px;
+    }
+    .bar{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #2f93ff);
+      border-radius: 999px;
+      transition: width .2s ease;
+    }
+
+    .results-wrap{
+      display:none;
+      padding: 16px;
+    }
+    .results-wrap.show{ display:block; }
+    .results-title{
+      margin:0 0 8px;
+      font-size: 16px;
+      font-weight: 1000;
+      color: var(--primary-2);
+      letter-spacing: .2px;
+    }
+    .mini{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      margin: 0 0 14px;
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:auto;
+      border-radius: 14px;
+      border: 1px solid rgba(11,92,171,.18);
+      background:#fff;
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(11,92,171,.12);
+      text-align:left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th{
+      background: rgba(11,92,171,.06);
+      font-weight: 1000;
+      color: #0f2f58;
+    }
+    tr:last-child td{ border-bottom:0; }
+
+    .chartBox{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(11,92,171,.16);
+      background: rgba(11,92,171,.02);
+    }
+    canvas{
+      width:100%;
+      max-height: 320px;
+      display:block;
+    }
+
+    .footnote{
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Encuesta de Clima Laboral y Cultura Corporativa — AAPSA</h1>
+        <div class="subtitle">Sociedad Acueducto y Alcantarillado de Popayán S.A. E.S.P.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- LEFT: Form / Questions -->
+      <section class="card" aria-label="Formulario de encuesta">
+        <div class="steps" aria-hidden="true">
+          <div class="step-pill" id="pill-1">🧾 Datos sociodemográficos</div>
+          <div class="step-pill active" id="pill-2">📋 Preguntas por dimensiones</div>
+          <div class="step-pill" id="pill-3">📝 Comentarios</div>
+        </div>
+
+        <div class="inner" id="formArea">
+          <div class="notice">
+            <div class="icon">🔒</div>
+            <p>
+              <b>¡Bienvenido/a!</b> La Sociedad Acueducto y Alcantarillado de Popayán S.A. E.S.P. agradece su participación en esta Encuesta de Clima Laboral y Cultura Corporativa.
+              <br/>
+              <br/>
+              • Esta encuesta le tomará aproximadamente <b>15 minutos</b>.
+              <br/>
+              • Se recomienda completarla en una sola sesión.
+              <br/>
+              • Al finalizar, sus respuestas se guardarán y enviarán de forma completamente <b>anónima</b> y confidencial.
+            </p>
+          </div>
+
+          <div class="section-title">
+            <span class="badge">Escala de Valoración</span>
+            <span style="color:var(--muted); font-weight:850; font-size:12.5px;">
+              5 al 1 + NA (No aplica)
+            </span>
+          </div>
+
+          <div class="footnote" style="margin-top:8px;">
+            <b>5 - Completamente de acuerdo:</b> la afirmación refleja exactamente lo que usted piensa o siente.<br/>
+            <b>4 - Bastante de acuerdo:</b> la afirmación refleja en gran medida lo que piensa o siente.<br/>
+            <b>3 - Más o menos de acuerdo:</b> considera que la situación es más o menos así.<br/>
+            <b>2 - Poco de acuerdo:</b> la afirmación refleja muy poco cómo usted piensa o siente.<br/>
+            <b>1 - Totalmente en desacuerdo:</b> la afirmación no refleja para nada cómo usted piensa o siente.<br/>
+            <b>NA - No aplica:</b> no tiene suficiente información, no opina o la pregunta no aplica a su rol.
+          </div>
+
+          <div id="questionsMount"></div>
+
+          <div class="openbox" id="openbox">
+            <label for="openText">| Escriba aquí sus comentarios, sugerencias o percepciones adicionales que considere importantes. |</label>
+            <textarea id="openText" name="openText" maxlength="2000" placeholder=""></textarea>
+          </div>
+
+          <div class="error" id="formError" style="display:none;"></div>
+        </div>
+
+        <div class="actions" role="group" aria-label="Acciones">
+          <button class="btn-secondary" id="btnClear" type="button" title="Borrar lo que ingresaste en este dispositivo">🧹 Reiniciar (solo en este dispositivo)</button>
+
+          <button class="btn-primary" id="btnSubmit" type="button">✅ Enviar encuesta y ver resultados</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Sidebar progress + results preview -->
+      <aside class="card sidebar" aria-label="Progreso y resultados">
+        <div class="inner">
+          <h2 style="margin:0 0 8px; font-size:14px; font-weight:1000; color:var(--primary-2);">
+            📊 Estado de tu encuesta
+          </h2>
+
+          <div class="stat">
+            <div class="k">Respuestas completadas</div>
+            <div class="v" id="answeredCount">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total de preguntas obligatorias</div>
+            <div class="v" id="totalCount">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Progreso</div>
+            <div class="v" id="progressLabel">0%</div>
+          </div>
+
+          <div class="progress" aria-hidden="true">
+            <div class="bar" id="progressBar"></div>
+          </div>
+
+          <div class="chartBox" style="margin-top:14px;">
+            <div class="section-title" style="margin:0 0 8px;">
+              <span class="badge">🔎 Anonimato</span>
+            </div>
+            <div class="mini" style="margin:0;">
+              No se solicita nombre, documento ni correo. Los resultados se guardan en tu navegador con <b>localStorage</b>.
+            </div>
+          </div>
+
+          <div id="resultsPanel" class="results-wrap" aria-live="polite"></div>
+
+          <div class="footnote">
+            💡 <b>Tip:</b> Al finalizar, podrás ver un resumen por pregunta y promedios por dimensión.
+            <br/>
+            🔁 Si recargas, la encuesta anterior en este navegador puede seguir mostrando resultados (según lo guardado).
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // =========================
+    // Datos del cuestionario
+    // (conservamos preguntas tal cual, con escala 1-5 + NA)
+    // =========================
+
+    const SCALE_CHOICES = [
+      { value: "1", label: "1 - Totalmente en desacuerdo" },
+      { value: "2", label: "2 - Poco de acuerdo" },
+      { value: "3", label: "3 - Más o menos de acuerdo" },
+      { value: "4", label: "4 - Bastante de acuerdo" },
+      { value: "5", label: "5 - Completamente de acuerdo" },
+      { value: "NA", label: "NA - No aplica" }
+    ];
+
+    const SOCIODEMOGRAFICOS = [
+      {
+        id: "q1",
+        dimension: "DATOS SOCIODEMOGRÁFICOS",
+        prompt: "1. ¿Cuál es su tipo de vinculación con la empresa?",
+        type: "single",
+        choices: [
+          { value: "Planta", label: "Personal de Planta (Contrato a término fijo / indefinido)" },
+          { value: "OPS", label: "Contratista (Orden de Prestación de Servicios - OPS)" },
+          { value: "Otro", label: "Otro (Ej. Aprendiz SENA, practicante)" }
+        ]
+      },
+      {
+        id: "q2",
+        dimension: "DATOS SOCIODEMOGRAFICOS",
+        prompt: "2. Por favor indique en qué área de la empresa trabaja:",
+        type: "single",
+        choices: [
+          { value: "Transversales", label: "Gerencia, Subgerencia de Planeación y otras áreas transversales" },
+          { value: "AdmFin", label: "Subgerencia Administrativa y Financiera" },
+          { value: "TecnicaOperativa", label: "Subgerencia Técnica y Operativa" }
+        ]
+      },
+      {
+        id: "q3",
+        dimension: "DATOS SOCIODEMOGRAFICOS",
+        prompt: "3. ¿Qué tipo de labor desempeña principalmente?",
+        type: "single",
+        choices: [
+          { value: "Directivo", label: "Directivo / Gerencial" },
+          { value: "Jefatura", label: "Jefatura / Supervisión de personal" },
+          { value: "AdminUsuario", label: "Administrativo y/o Atención al usuario" },
+          { value: "OperativoTecnicoCampo", label: "Operativo, técnico o de campo" }
+        ]
+      },
+      {
+        id: "q4",
+        dimension: "DATOS SOCIODEMOGRAFICOS",
+        prompt: "4. Indique su rango de edad:",
+        type: "single",
+        choices: [
+          { value: "Menor30", label: "Menos de 30 años" },
+          { value: "30a39", label: "30 a 39 años" },
+          { value: "40a49", label: "40 a 49 años" },
+          { value: "50a59", label: "50 a 59 años" },
+          { value: "60omas", label: "60 años o más" }
+        ]
+      },
+      {
+        id: "q5",
+        dimension: "DATOS SOCIODEMOGRAFICOS",
+        prompt: "5. ¿Cuánto tiempo lleva vinculado/a a la empresa (antigüedad)?",
+        type: "single",
+        choices: [
+          { value: "Menos1", label: "Menos de 1 año" },
+          { value: "1a5", label: "De 1 a 5 años" },
+          { value: "6a10", label: "De 6 a 10 años" },
+          { value: "11a15", label: "De 11 a 15 años" },
+          { value: "16a20", label: "De 16 a 20 años" },
+          { value: "Mas20", label: "Más de 20 años" }
+        ]
+      }
+    ];
+
+    const QUESTIONS = [
+      // DIMENSIÓN 1: LIDERAZGO Y SUPERVISIÓN
+      { id: "q6", dimension: "DIMENSIÓN 1: LIDERAZGO Y SUPERVISIÓN", prompt: "1. ¿Mi jefe o supervisor inmediato es accesible: es fácil hablar con él/ella?", type:"likert" },
+      { id: "q7", dimension: "DIMENSIÓN 1: LIDERAZGO Y SUPERVISIÓN", prompt: "2. ¿Mi jefe o supervisor me explica claramente lo que se espera de mí y me apoya para hacer bien mi trabajo?", type:"likert" },
+      { id: "q8", dimension: "DIMENSIÓN 1: LIDERAZGO Y SUPERVISIÓN", prompt: "3. ¿Mi jefe o supervisor organiza y coordina bien las actividades del equipo?", type:"likert" },
+
+      // DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD
+      { id: "q9", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "4. ¿En AAPSA existe una clara orientación a prestar un buen servicio y satisfacer a los usuarios?", type:"likert" },
+      { id: "q10", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "5. ¿En AAPSA se valora a los trabajadores y se les tiene en cuenta?", type:"likert" },
+      { id: "q11", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "6. ¿AAPSA es una empresa flexible que se adapta rápido a los cambios?", type:"likert" },
+      { id: "q12", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "7. ¿En AAPSA trabajamos para asegurar la calidad en cada labor que realizamos?", type:"likert" },
+      { id: "q13", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "8. ¿En AAPSA las personas reciben un trato justo y equitativo?", type:"likert" },
+      { id: "q14", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "9. ¿En AAPSA todos somos tratados con dignidad y respeto, sin importar nuestro cargo, edad o género?", type:"likert" },
+      { id: "q15", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "10. ¿En AAPSA buscamos permanentemente innovar y mejorar la forma en que trabajamos?", type:"likert" },
+      { id: "q16", dimension: "DIMENSIÓN 2: CULTURA, VALORES Y CALIDAD", prompt: "11. ¿Hacer las cosas con calidad es un valor importante para todos en AAPSA?", type:"likert" },
+
+      // DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO
+      { id: "q17", dimension: "DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO", prompt: "12. ¿En general, puedo decir que estoy contento/a y a gusto trabajando en AAPSA?", type:"likert" },
+      { id: "q18", dimension: "DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO", prompt: "13. ¿Me siento orgulloso/a de formar parte de AAPSA?", type:"likert" },
+      { id: "q19", dimension: "DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO", prompt: "14. ¿Me gustaría seguir trabajando en AAPSA por mucho tiempo más?", type:"likert" },
+      { id: "q20", dimension: "DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO", prompt: "15. ¿En AAPSA compartimos propósitos y metas comunes que nos involucran a todos?", type:"likert" },
+      { id: "q21", dimension: "DIMENSIÓN 3: SENTIDO DE PERTENENCIA Y COMPROMISO", prompt: "16. ¿Tengo claro cómo mis labores diarias ayudan a cumplir los objetivos de mi área y de la empresa?", type:"likert" },
+
+      // DIMENSIÓN 4: TRABAJO EN EQUIPO Y RELACIONES INTERPERSONALES
+      { id: "q22", dimension: "DIMENSIÓN 4: TRABAJO EN EQUIPO Y RELACIONES INTERPERSONALES", prompt: "17. ¿Cuándo se presentan problemas o dificultades en mi área, todos aportamos para resolverlos?", type:"likert" },
+      { id: "q23", dimension: "DIMENSIÓN 4: TRABAJO EN EQUIPO Y RELACIONES INTERPERSONALES", prompt: "18. ¿En mi área existe colaboración y un buen clima de trabajo entre los compañeros?", type:"likert" },
+      { id: "q24", dimension: "DIMENSIÓN 4: TRABAJO EN EQUIPO Y RELACIONES INTERPERSONALES", prompt: "19. ¿Existe buen apoyo y coordinación entre las diferentes áreas o dependencias de la empresa?", type:"likert" },
+      { id: "q25", dimension: "DIMENSIÓN 4: TRABAJO EN EQUIPO Y RELACIONES INTERPERSONALES", prompt: "20. ¿El ambiente general en AAPSA es agradable y existe compañerismo?", type:"likert" },
+
+      // DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO
+      { id: "q26", dimension: "DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO", prompt: "21. ¿Estoy satisfecho/a con las tareas, funciones y responsabilidades que realizo en mi día a día?", type:"likert" },
+      { id: "q27", dimension: "DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO", prompt: "22. ¿Siento que mi salario o remuneración es justo de acuerdo con mis responsabilidades?", type:"likert" },
+      { id: "q28", dimension: "DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO", prompt: "23. ¿El proceso de inducción y capacitación inicial ayuda a las personas a adaptarse bien a su cargo?", type:"likert" },
+      { id: "q29", dimension: "DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO", prompt: "24. ¿AAPSA promueve oportunidades de formación, capacitación y entrenamiento continuo?", type:"likert" },
+      { id: "q30", dimension: "DIMENSIÓN 5: DESARROLLO, COMPENSACIÓN Y RECONOCIMIENTO", prompt: "25. ¿El reconocimiento por un buen trabajo y las medidas correctivas (llamados de atención) se aplican de forma clara y justa?", type:"likert" },
+
+      // DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES
+      { id: "q31", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "26. ¿Recibo la información de forma clara y a tiempo para poder realizar bien mis tareas?", type:"likert" },
+      { id: "q32", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "27. ¿Las decisiones en mi área se toman de manera oportuna y sin demoras innecesarias?", type:"likert" },
+      { id: "q33", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "28. ¿La Gerencia y los directivos escuchan al personal y tienen en cuenta sus opiniones?", type:"likert" },
+      { id: "q34", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "29. ¿Se mantienen informados sobre los proyectos, planes y el rumbo de AAPSA?", type:"likert" },
+      { id: "q35", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "30. ¿La comunicación entre las diferentes áreas de la empresa es fluida y abierta?", type:"likert" },
+      { id: "q36", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "31. ¿Me entero de lo que ocurre en la empresa a través de los canales oficiales de comunicación?", type:"likert" },
+      { id: "q37", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "32. ¿Siento que tengo la libertad de aportar ideas y sugerencias para mejorar mi trabajo o mi área?", type:"likert" },
+      { id: "q38", dimension: "DIMENSIÓN 6: COMUNICACIÓN Y TOMA DE DECISIONES", prompt: "33. ¿Siento confianza y respaldo por parte de la Gerencia y las Subgerencias de AAPSA?", type:"likert" },
+
+      // DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL
+      { id: "q39", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "34. ¿Percibo que la empresa se preocupa genuinamente por el bienestar personal y familiar de los trabajadores?", type:"likert" },
+      { id: "q40", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "35. ¿Tengo las herramientas, equipos de protección y materiales necesarios para realizar mi labor correctamente?", type:"likert" },
+      { id: "q41", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "36. ¿AAPSA promueve actividades o programas que ayudan a mejorar la calidad de vida de sus trabajadores?", type:"likert" },
+      { id: "q42", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "37. ¿AAPSA proyecta una imagen positiva y confiable ante la comunidad y los usuarios?", type:"likert" },
+      { id: "q43", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "38. ¿En mi lugar de trabajo las condiciones de seguridad y salud en el trabajo (SST) son adecuadas para prevenir riesgos y accidentes?", type:"likert" },
+      { id: "q44", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "39. ¿Valoro y participo en las actividades de medicina preventiva, promoción de la salud y bienestar que organiza la empresa?", type:"likert" },
+      { id: "q45", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "40. ¿Los procesos y normas internas facilitan mi trabajo diario en lugar de ser un obstáculo?", type:"likert" },
+      { id: "q46", dimension: "DIMENSIÓN 7: BIENESTAR, SEGURIDAD EN EL TRABAJO Y RESPONSABILIDAD SOCIAL", prompt: "41. ¿Considero que AAPSA es una empresa responsable con el medio ambiente y la sociedad?", type:"likert" }
+    ];
+
+    // Instrucción final del documento (sin alterar)
+    const FINAL_TEXT = "¡Agradecemos su tiempo y su valiosa participación en la construcción de una mejor empresa!";
+
+    // =========================
+    // Render del cuestionario
+    // =========================
+    const mount = document.getElementById("questionsMount");
+
+    function renderQuestions(){
+      const all = [
+        { type:"header", title:"DATOS SOCIODEMOGRÁFICOS" },
+        ...SOCIODEMOGRAFICOS.map(q => ({ type:"socio", ...q })),
+        { type:"header2", title:"(Cuestionario)" },
+        ...QUESTIONS
+      ];
+
+      mount.innerHTML = "";
+      let idx = 0;
+
+      // Helper para crear sección
+      function addSectionTitle(text){
+        const el = document.createElement("div");
+        el.className = "section-title";
+        el.innerHTML = `<span class="badge">${text}</span>`;
+        el.style.marginTop = "12px";
+        mount.appendChild(el);
+      }
+
+      addSectionTitle("DATOS SOCIODEMOGRÁFICOS");
+
+      SOCIODEMOGRAFICOS.forEach((q) => {
+        mount.appendChild(renderQuestionCard(q));
+      });
+
+      // Group by dimension for visual organization
+      const byDim = {};
+      for(const q of QUESTIONS){
+        if(!byDim[q.dimension]) byDim[q.dimension] = [];
+        byDim[q.dimension].push(q);
+      }
+
+      Object.keys(byDim).forEach((dim) => {
+        addSectionTitle(dim);
+        byDim[dim].forEach((q) => mount.appendChild(renderLikertCard(q)));
+      });
+
+      // Final note (visible but not a question)
+      const finalEl = document.createElement("div");
+      finalEl.className = "notice";
+      finalEl.style.marginTop = "14px";
+      finalEl.innerHTML = `
+        <div class="icon">✅</div>
+        <p style="margin:0; color: var(--muted);">
+          ${FINAL_TEXT}
+        </p>
+      `;
+      mount.appendChild(finalEl);
+    }
+
+    function renderQuestionCard(q){
+      const card = document.createElement("div");
+      card.className = "question";
+      const qNum = q.prompt.split(".")[0].replace(/\D/g,'') || "";
+      const numText = q.prompt.match(/^(\d+)\./)?.[1] ?? "";
+
+      const fieldsetId = q.id;
+
+      card.innerHTML = `
+        <div class="q-head">
+          <div class="q-num">${numText}</div>
+          <p class="q-text">${escapeHtml(q.prompt)}</p>
+        </div>
+        <fieldset>
+          <legend class="sr-only">${escapeHtml(q.prompt)}</legend>
+          <div class="choices" data-q="${q.id}">
+            ${q.choices.map(ch => `
+              <label class="choice" for="${fieldsetId}_${ch.value}">
+                <input type="radio" name="${fieldsetId}" id="${fieldsetId}_${ch.value}" value="${ch.value}" />
+                <span>${escapeHtml(ch.label)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </fieldset>
+      `;
+      return card;
+    }
+
+    function renderLikertCard(q){
+      const card = document.createElement("div");
+      card.className = "question";
+      const numText = q.prompt.match(/^(\d+)\./)?.[1] ?? "";
+
+      card.innerHTML = `
+        <div class="q-head">
+          <div class="q-num">${numText}</div>
+          <p class="q-text">${escapeHtml(q.prompt)}</p>
+        </div>
+        <fieldset>
+          <legend class="sr-only">${escapeHtml(q.prompt)}</legend>
+          <div class="choices" data-q="${q.id}">
+            ${SCALE_CHOICES.map(ch => `
+              <label class="choice" for="${q.id}_${ch.value}">
+                <input type="radio" name="${q.id}" id="${q.id}_${ch.value}" value="${ch.value}" />
+                <span>${escapeHtml(ch.label)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </fieldset>
+      `;
+      return card;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // =========================
+    // Contador de progreso + validación obligatoria
+    // =========================
+    const allQuestionIds = [
+      ...SOCIODEMOGRAFICOS.map(q => q.id),
+      ...QUESTIONS.map(q => q.id)
+    ];
+
+    const totalCountEl = document.getElementById("totalCount");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const progressLabelEl = document.getElementById("progressLabel");
+    const progressBarEl = document.getElementById("progressBar");
+
+    function getAnsweredCount(){
+      let answered = 0;
+      for(const id of allQuestionIds){
+        const checked = document.querySelector(`input[name="${id}"]:checked`);
+        if(checked) answered++;
+      }
+      // Campo abierto: debe estar respondido (obligatorio)
+      const openVal = document.getElementById("openText").value.trim();
+      const openAnswered = openVal.length > 0;
+      return answered + (openAnswered ? 1 : 0);
+    }
+
+    function updateProgress(){
+      totalCountEl.textContent = String(allQuestionIds.length + 1); // + campo abierto
+      const answered = getAnsweredCount();
+      const total = allQuestionIds.length + 1;
+      answeredCountEl.textContent = String(answered);
+      const pct = Math.round((answered / total) * 100);
+      progressLabelEl.textContent = `${pct}%`;
+      progressBarEl.style.width = `${pct}%`;
+    }
+
+    function validateAll(){
+      for(const id of allQuestionIds){
+        const checked = document.querySelector(`input[name="${id}"]:checked`);
+        if(!checked) return { ok:false, msg:`Falta responder la pregunta ${id.toUpperCase()}.` };
+      }
+      const openVal = document.getElementById("openText").value.trim();
+      if(openVal.length === 0){
+        return { ok:false, msg:"Debe diligenciar el campo de comentarios al final." };
+      }
+      return { ok:true };
+    }
+
+    // =========================
+    // Guardado en localStorage
+    // =========================
+    const STORAGE_KEY = "aapsa_encuesta_clima_v1";
+
+    function loadResponses(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return [];
+        const parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)) return parsed;
+        return [];
+      }catch{
+        return [];
+      }
+    }
+
+    function saveResponse(resp){
+      const list = loadResponses();
+      list.push(resp);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function buildResponsePayload(){
+      const resp = {
+        ts: new Date().toISOString(),
+        answers: {},
+        openText: document.getElementById("openText").value.trim()
+      };
+      for(const id of allQuestionIds){
+        const checked = document.querySelector(`input[name="${id}"]:checked`);
+        resp.answers[id] = checked ? checked.value : null;
+      }
+      return resp;
+    }
+
+    // =========================
+    // Resultados: tabla + gráfico básico (promedios por dimensión)
+    // =========================
+    function getQuestionMeta(){
+      const meta = {};
+      for(const q of SOCIODEMOGRAFICOS){
+        meta[q.id] = { prompt: q.prompt, dimension: q.dimension, kind:"socio" };
+      }
+      for(const q of QUESTIONS){
+        meta[q.id] = { prompt: q.prompt, dimension: q.dimension, kind:"likert" };
+      }
+      return meta;
+    }
+
+    const Q_META = getQuestionMeta();
+
+    function isLikertQuestion(id){
+      return Q_META[id]?.kind === "likert";
+    }
+
+    function computeLikertStats(responses){
+      // Promedio global por pregunta y promedio por dimensión (ignorando NA)
+      const byQuestion = {};
+      for(const id of allQuestionIds){
+        if(!isLikertQuestion(id)) continue;
+        byQuestion[id] = { sum:0, count:0, naCount:0, dist:{ "1":0,"2":0,"3":0,"4":0,"5":0,"NA":0 } };
+      }
+
+      for(const r of responses){
+        for(const id of Object.keys(byQuestion)){
+          const v = r.answers[id];
+          if(v === "NA" || v === null || v === undefined){
+            byQuestion[id].naCount++;
+            byQuestion[id].dist["NA"]++;
+            continue;
+          }
+          const num = Number(v);
+          if([1,2,3,4,5].includes(num)){
+            byQuestion[id].sum += num;
+            byQuestion[id].count++;
+            byQuestion[id].dist[String(num)]++;
+          }
+        }
+      }
+
+      // Promedio por dimensión
+      const byDim = {};
+      for(const id of Object.keys(byQuestion)){
+        const dim = Q_META[id].dimension;
+        if(!byDim[dim]) byDim[dim] = { sum:0, count:0, questions:0 };
+        const obj = byQuestion[id];
+        if(obj.count > 0){
+          const avg = obj.sum / obj.count;
+          byDim[dim].sum += avg;
+          byDim[dim].count += 1;
+          byDim[dim].questions += 1;
+        }
+      }
+      const dimsSorted = Object.keys(byDim).sort((a,b)=>a.localeCompare(b));
+
+      const dimAvgs = dimsSorted.map(dim=>{
+        const data = byDim[dim];
+        return { dimension: dim, avg: data.count ? (data.sum / data.count) : null };
+      });
+
+      return { byQuestion, dimAvgs };
+    }
+
+    function renderResults(){
+      const panel = document.getElementById("resultsPanel");
+      const responses = loadResponses();
+      const latest = responses[responses.length - 1];
+
+      const { byQuestion, dimAvgs } = computeLikertStats(responses);
+
+      // Tabla: top de preguntas con mayor promedio (y algunas columnas)
+      const qIds = Object.keys(byQuestion);
+      const tableRows = qIds.map(id=>{
+        const meta = Q_META[id];
+        const stats = byQuestion[id];
+        const avg = stats.count ? (stats.sum / stats.count) : null;
+        return { id, prompt: meta.prompt, dimension: meta.dimension, avg, count: stats.count, dist: stats.dist };
+      })
+      .sort((a,b)=> (b.avg ?? -1) - (a.avg ?? -1));
+
+      const top = tableRows.slice(0, Math.min(12, tableRows.length));
+
+      // Gráfico con canvas usando Chart.js embebido (simple, sin librería externa)
+      // Implementación mínima de barras sin dependencias.
+      // (No usa canvas dibujando a mano más compleja; hacemos barras HTML con estilos en un canvas-like box.)
+      // Aquí renderizamos un "gráfico" en barras usando divs para evitar librerías.
+
+      const maxAvg = Math.max(...dimAvgs.map(d => d.avg ?? 0), 0);
+      const minAvg = Math.min(...dimAvgs.map(d => d.avg ?? 5), 5);
+
+      panel.className = "results-wrap show";
+      panel.innerHTML = `
+        <h3 class="results-title">🎉 Resultados (con lo guardado en este navegador)</h3>
+        <p class="mini">
+          Se han registrado <b>${responses.length}</b> encuesta(s). A continuación se muestran promedios por dimensión y un resumen por pregunta.
+        </p>
+
+        <div class="chartBox">
+          <div class="section-title" style="margin:0 0 10px;">
+            <span class="badge">📈 Promedio por dimensión (NA no se incluye)</span>
+          </div>
+
+          <div id="dimBars" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div class="footnote" style="margin-top:12px;">
+            Escala: 1 a 5. Las respuestas “NA - No aplica” no se usan para el promedio.
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="section-title" style="margin:0 0 10px;">
+            <span class="badge">📋 Resumen por pregunta</span>
+          </div>
+
+          <div style="overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="min-width: 60px;">Pregunta</th>
+                  <th>Enunciado</th>
+                  <th style="min-width: 120px;">Promedio</th>
+                  <th style="min-width: 160px;">Distribución (1-5 / NA)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${top.map(r=>{
+                  const avgText = r.avg == null ? "NA" : r.avg.toFixed(2);
+                  const dist = r.dist;
+                  const distText = `1:${dist["1"]} · 2:${dist["2"]} · 3:${dist["3"]} · 4:${dist["4"]} · 5:${dist["5"]} · NA:${dist["NA"]}`;
+                  const qNum = r.id.replace("q","");
+                  return `
+                    <tr>
+                      <td>${qNum}</td>
+                      <td>${escapeHtml(r.prompt)}</td>
+                      <td><b>${avgText}</b></td>
+                      <td style="color: var(--muted); font-weight:750; font-size:12.5px;">${escapeHtml(distText)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="footnote" style="margin-top:14px;">
+          🕒 Último envío guardado: <b>${new Date(latest?.ts || Date.now()).toLocaleString()}</b>
+        </div>
+      `;
+
+      // Render barras por dimensión
+      const bars = panel.querySelector("#dimBars");
+      const scale = (v)=> {
+        if(v == null) return 0;
+        // map 0..5 -> 0..100
+        return Math.max(0, Math.min(100, (v/5)*100));
+      };
+
+      panel.querySelector("#dimBars").innerHTML = dimAvgs.map(d=>{
+        const pct = scale(d.avg ?? 0);
+        const avgTxt = d.avg == null ? "NA" : d.avg.toFixed(2);
+        return `
+          <div style="border:1px solid rgba(11,92,171,.16); border-radius:16px; background: rgba(11,92,171,.02); padding:12px;">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline;">
+              <div style="font-weight:1000; color:#0f2f58; font-size:13px;">${escapeHtml(d.dimension)}</div>
+              <div style="font-weight:1000; color:var(--primary); font-size:13px;">Promedio: ${avgTxt}</div>
+            </div>
+            <div style="margin-top:10px; height:10px; border-radius:999px; background: rgba(11,92,171,.10); border:1px solid rgba(11,92,171,.16); overflow:hidden;">
+              <div style="height:100%; width:${pct}%; background: linear-gradient(90deg, var(--primary), #2f93ff); border-radius:999px;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================
+    // Flujo principal
+    // =========================
+    renderQuestions();
+    updateProgress();
+
+    // listeners para actualizar progreso
+    document.addEventListener("change", (e)=>{
+      if(e.target && (e.target.matches('input[type="radio"]') || e.target.id === "openText")){
+        updateProgress();
+      }
+    });
+
+    document.getElementById("openText").addEventListener("input", updateProgress);
+
+    document.getElementById("btnClear").addEventListener("click", ()=>{
+      // No borramos respuestas históricas: solo la sesión local del form
+      for(const id of allQuestionIds){
+        document.querySelectorAll(`input[name="${id}"]`).forEach(r => r.checked = false);
+      }
+      document.getElementById("openText").value = "";
+      document.getElementById("formError").style.display = "none";
+      document.getElementById("resultsPanel").classList.remove("show");
+      document.getElementById("resultsPanel").innerHTML = "";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnSubmit").addEventListener("click", ()=>{
+      const valid = validateAll();
+      const errEl = document.getElementById("formError");
+      if(!valid.ok){
+        errEl.textContent = valid.msg;
+        errEl.style.display = "block";
+        errEl.scrollIntoView({ behavior: "smooth", block:"center" });
+        return;
+      }
+      errEl.style.display = "none";
+
+      const payload = buildResponsePayload();
+      saveResponse(payload);
+
+      // Mostrar resultados
+      renderResults();
+      document.getElementById("resultsPanel").scrollIntoView({ behavior: "smooth", block:"start" });
+
+      // Bloquear nuevamente la UI no es requerido, pero mantenemos editable.
+      updateProgress();
+    });
+
+    // Estado inicial del panel de resultados
+    // Si ya existe data, mostramos un preview discreto después del envío (lo dejamos vacío para que no distraiga).
+  </script>
+
+  <!-- 
+    📌 Instrucciones para GitHub Pages (dentro del mismo archivo, tal como pediste)
+    1) Crea un repositorio en GitHub.
+    2) Sube este archivo como index.html.
+    3) Ve a Settings -> Pages.
+    4) Source: "Deploy from a branch" -> Branch: main -> Folder: / (root).
+    5) Guarda. Espera a que Pages despliegue.
+    6) Abre la URL generada para compartirlo con colaboradores.
+  -->
+</body>
+</html>
